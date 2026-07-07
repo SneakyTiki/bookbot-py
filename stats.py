@@ -42,7 +42,7 @@ def sorting_definition(dictionary):
     # function to define sorting order
     # input is dictionary
     # output is value for key="num"
-    # look-up lamba functions in python for another way to do this
+    # look-up lambda functions in python for another way to do this
     return dictionary["num"]
 
 def pretty_formatting(char_count_dictionary):
