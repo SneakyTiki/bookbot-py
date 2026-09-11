@@ -9,15 +9,15 @@ import sys
 # Check for correct commandline argument syntax
 # I now realize that checking for path_to_file being a string is stupid and redundant
 # Since sys.argv is always a list of strings
-if len(sys.argv) == 1:
-    print(f"Whoops! You didn't specify a location for the text being analyzed.")
-    print(f"Usage: python3 main.py <path_to_book>")
-    sys.exit(1)
-elif len(sys.argv) > 2:
-    print(f"Just letting you know, this program only accepts 1 argument: The filepath.")
-    print(f"Usage: python3 main.py <path_to_book>")
+#if len(sys.argv) == 1:
+    #print(f"Whoops! You didn't specify a location for the text being analyzed.")
+    #print(f"Usage: python3 main.py <path_to_book>")
+    #sys.exit(1)
+#elif len(sys.argv) > 2:
+    #print(f"Just letting you know, this program only accepts 1 argument: The filepath.")
+    #print(f"Usage: python3 main.py <path_to_book>")
 
-def get_book_text(path_to_file):
+def get_book_text(path_to_file="books/frankenstein.txt"):
     # input is string= a filepath
     # output is string= contents of file
     book_text = ""
@@ -37,7 +37,7 @@ def main(file_path):
     # input is string= a filepath
     # output is determined by current lesson
 
-    #file_path = sys.argv[1]
+    file_path = "books/frankenstein.txt" #sys.argv[1]
     text = get_book_text(file_path)
     num_words = word_count(text)
     character_counts = char_count(text)
@@ -51,8 +51,8 @@ def main(file_path):
     print(f"--------- Character Count -------")
     # display result line-by-line per assignment
     for i in range(0,len(formatted_character_count)):
-        print(f"{formatted_character_count[i]["char"]}: {formatted_character_count[i]["num"]}")
+        print(f"('{formatted_character_count[i]["char"]}', {formatted_character_count[i]["num"]})")
     print(f"============= END ===============")
 
 # call main function
-main(sys.argv[1])
+main("books/frankenstein.txt")
